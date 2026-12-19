@@ -1,0 +1,436 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FaceMark — Scan. Verify. Present.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="973f29ace3f5fd4e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#10B981',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#00687A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#57DFFE',
+        'light-on-secondary-container': '#006172',
+        'light-tertiary': '#943700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BC4800',
+        'light-on-tertiary-container': '#FFEDE6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E2ED',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B4C5FF',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#4CD7F6',
+        'dark-on-secondary': '#003640',
+        'dark-secondary-container': '#03B5D3',
+        'dark-on-secondary-container': '#00424E',
+        'dark-tertiary': '#FFB596',
+        'dark-on-tertiary': '#581E00',
+        'dark-tertiary-container': '#BC4800',
+        'dark-on-tertiary-container': '#FFEDE6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E2ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F27',
+        'dark-surface-container-high': '#282A32',
+        'dark-surface-container-highest': '#32343D',
+        'dark-on-surface': '#E1E2ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E1E2ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#0053DB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '280ms',
+        'surface-exit': '160ms',
+        'counter-tick': '600ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'counter-tick': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'counter-tick': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-screen bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-dark-primary-container selection:text-dark-on-primary-container">
+
+  <!-- 3D Background Canvas -->
+  <canvas id="hero-3d-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+
+  <div class="relative z-10 min-h-screen flex flex-col">
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-30 backdrop-blur-xl bg-light-surface/80 dark:bg-dark-surface/75 border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="#home" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-secondary rounded">
+          <div class="w-10 h-10 rounded bg-light-primary dark:bg-dark-primary-container flex items-center justify-center text-light-on-primary dark:text-dark-on-primary-container shadow-lg">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">face_retouching_natural</span>
+          </div>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">FaceMark</span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#home" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="#features" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Features</span>
+          </a>
+          <a href="#how-it-works" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">How It Works</span>
+          </a>
+          <a href="#login" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Login</span>
+          </a>
+          <a href="#register" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Register</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle color theme" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded bg-light-surface-container-high dark:bg-dark-surface-container-high/80 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change hover:bg-light-surface-variant dark:hover:bg-dark-surface-bright">
+            <span id="theme-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">light_mode</span>
+          </button>
+          <a href="#register" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-light-primary dark:bg-dark-primary-container text-light-on-primary dark:text-dark-on-primary-container font-label text-label-lg shadow-lg transition-transform duration-state-change hover:scale-[1.02]">
+            <span data-design-text-token="label-lg">Get Started</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main id="home" class="flex-1">
+      <section class="max-w-7xl mx-auto px-page-margin py-section lg:py-[72px] grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg hero-stagger">
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="self-start inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success/20 text-success border border-success/40 font-label text-label-sm">
+            <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm">Privacy-First Biometric Verification</span>
+          </span>
+
+          <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+            <span data-design-text-token="display-lg">Scan. Verify. Present.</span>
+          </h1>
+
+          <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">
+            <span data-design-text-token="body-lg">A secure face recognition attendance system with time-limited QR codes, liveness detection, and real-time tracking for admins, teachers, and students.</span>
+          </p>
+
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+            <a href="#register" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-xl py-gutter-md rounded bg-light-primary dark:bg-dark-primary-container text-light-on-primary dark:text-dark-on-primary-container font-label text-label-lg shadow-xl transition-transform duration-state-change hover:scale-[1.02]">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">rocket_launch</span>
+              <span data-design-text-token="label-lg">Get Started</span>
+            </a>
+            <a href="#login" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center min-h-[44px] px-gutter-xl py-gutter-md rounded bg-light-surface-container-high/80 dark:bg-dark-surface-container-high/80 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-variant dark:hover:bg-dark-surface-bright">
+              <span data-design-text-token="label-lg">Login</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 3D Biometric Preview Card -->
+        <div class="lg:col-span-5">
+          <div class="p-gutter-lg rounded-xl bg-light-surface-container-low/80 dark:bg-dark-surface-container/70 backdrop-blur-xl border border-light-outline-variant/60 dark:border-dark-outline-variant/50 shadow-2xl flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-secondary dark:text-dark-secondary text-[22px]" aria-hidden="true">verified_user</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md">Live Verification Pipeline</span>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-success">128-D VECTOR</span>
+            </div>
+
+            <div class="relative rounded-md bg-light-surface-container-lowest/90 dark:bg-dark-surface-container-lowest/90 border border-light-outline-variant/40 dark:border-dark-outline-variant/40 p-gutter-lg flex flex-col items-center justify-center gap-gutter-md min-h-[240px]">
+              <div class="w-28 h-28 rounded-full border-2 border-dashed border-light-secondary dark:border-dark-secondary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[52px] text-light-primary dark:text-dark-secondary" aria-hidden="true">face</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm flex-wrap justify-center">
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">1. QR Token</span>
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">2. Liveness</span>
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-success/20 text-success font-label text-label-sm" data-design-text-token="label-sm">3. Present</span>
+              </div>
+            </div>
+
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Face descriptors are computed locally in your browser. Zero raw video or images ever leave your device.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section id="features" class="max-w-7xl mx-auto px-page-margin py-section">
+        <div class="flex flex-col gap-gutter-sm mb-gutter-xl">
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+            <span data-design-text-token="headline-lg">Engineered for Integrity &amp; Speed</span>
+          </h2>
+          <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose">
+            <span data-design-text-token="body-lg">Every layer prevents proxy attendance while keeping classroom check-ins under five seconds.</span>
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-lg rounded-md bg-light-surface-container-low/80 dark:bg-dark-surface-container/70 backdrop-blur-xl border border-light-outline-variant/60 dark:border-dark-outline-variant/50 shadow-xl flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-headline text-title-lg" data-design-text-token="title-lg">Face Recognition Verification</h3>
+              <span class="material-symbols-outlined text-light-secondary dark:text-dark-secondary text-[24px]" aria-hidden="true">face_retouching_natural</span>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">In-browser 128-dimension embeddings matched on the server via Euclidean distance against approved student vectors.</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-lg rounded-md bg-light-surface-container-low/80 dark:bg-dark-surface-container/70 backdrop-blur-xl border border-light-outline-variant/60 dark:border-dark-outline-variant/50 shadow-xl flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-headline text-title-lg" data-design-text-token="title-lg">Time-Limited QR Codes</h3>
+              <span class="material-symbols-outlined text-light-secondary dark:text-dark-secondary text-[24px]" aria-hidden="true">qr_code_2</span>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Rotating 45-second single-window session tokens validated strictly against the server clock to block screenshot sharing.</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-lg rounded-md bg-light-surface-container-low/80 dark:bg-dark-surface-container/70 backdrop-blur-xl border border-light-outline-variant/60 dark:border-dark-outline-variant/50 shadow-xl flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-headline text-title-lg" data-design-text-token="title-lg">Anti-Spoofing Liveness Check</h3>
+              <span class="material-symbols-outlined text-light-secondary dark:text-dark-secondary text-[24px]" aria-hidden="true">shield_person</span>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Randomized real-time MediaPipe blink, head-turn, and smile challenges defeat printed photos and replay videos.</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-lg rounded-md bg-light-surface-container-low/80 dark:bg-dark-surface-container/70 backdrop-blur-xl border border-light-outline-variant/60 dark:border-dark-outline-variant/50 shadow-xl flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-headline text-title-lg" data-design-text-token="title-lg">Real-Time Attendance Feed</h3>
+              <span class="material-symbols-outlined text-light-secondary dark:text-dark-secondary text-[24px]" aria-hidden="true">bolt</span>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Teachers watch verified check-ins stream live with timestamps, match scores, and instant manual override controls.</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-lg rounded-md bg-light-surface-container-low/80 dark:bg-dark-surface-container/70 backdrop-blur-xl border border-light-outline-variant/60 dark:border-dark-outline-variant/50 shadow-xl flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-headline text-title-lg" data-design-text-token="title-lg">Analytics and Reports</h3>
+              <span class="material-symbols-outlined text-light-secondary dark:text-dark-secondary text-[24px]" aria-hidden="true">analytics</span>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Interactive trends, subject breakdowns, below-75% alerts, calendar heatmaps, and one-click CSV exports.</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-lg rounded-md bg-light-surface-container-low/80 dark:bg-dark-surface-container/70 backdrop-blur-xl border border-light-outline-variant/60 dark:border-dark-outline-variant/50 shadow-xl flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-headline text-title-lg" data-design-text-token="title-lg">Privacy-First Design</h3>
+              <span class="material-symbols-outlined text-light-secondary dark:text-dark-secondary text-[24px]" aria-hidden="true">lock</span>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Explicit enrollment consent, numeric descriptors only, CSRF and rate-limit protection, and self-service data deletion.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- How It Works -->
+      <section id="how-it-works" class="max-w-7xl mx-auto px-page-margin py-section">
+        <div class="p-gutter-xl rounded-xl bg-light-surface-container-low/80 dark:bg-dark-surface-container/70 backdrop-blur-xl border border-light-outline-variant/60 dark:border-dark-outline-variant/50 shadow-xl flex flex-col gap-gutter-lg">
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg" data-design-text-token="headline-lg">How It Works</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+            <div class="p-gutter-md rounded bg-light-surface-container dark:bg-dark-surface-container-high/60 flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-md text-light-primary dark:text-dark-secondary" data-design-text-token="mono-md">STEP 1–2</span>
+              <h3 class="font-headline text-title-md" data-design-text-token="title-md">Create Account &amp; Enroll</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Register as a student, give consent, and capture 5 guided face angles for admin approval.</p>
+            </div>
+            <div class="p-gutter-md rounded bg-light-surface-container dark:bg-dark-surface-container-high/60 flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-md text-light-primary dark:text-dark-secondary" data-design-text-token="mono-md">STEP 3–4</span>
+              <h3 class="font-headline text-title-md" data-design-text-token="title-md">Start Session &amp; Scan QR</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Teacher launches a live class session; students scan the rotating 45-second QR code.</p>
+            </div>
+            <div class="p-gutter-md rounded bg-light-surface-container dark:bg-dark-surface-container-high/60 flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-md text-light-primary dark:text-dark-secondary" data-design-text-token="mono-md">STEP 5</span>
+              <h3 class="font-headline text-title-md" data-design-text-token="title-md">Liveness &amp; Face Match</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Pass the randomized liveness prompt and verify your 128-d descriptor on the server.</p>
+            </div>
+            <div class="p-gutter-md rounded bg-light-surface-container dark:bg-dark-surface-container-high/60 flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-md text-light-primary dark:text-dark-secondary" data-design-text-token="mono-md">STEP 6–7</span>
+              <h3 class="font-headline text-title-md" data-design-text-token="title-md">Instant Record &amp; History</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Attendance appears on the teacher&#39;s live feed and updates your personal analytics.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40 py-gutter-lg">
+      <div class="max-w-7xl mx-auto px-page-margin flex flex-wrap items-center justify-between gap-gutter-md">
+        <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">FaceMark — Smart Face Recognition Attendance System</span>
+        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Scan. Verify. Present.</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const html = document.documentElement;
+      const toggle = document.getElementById('theme-toggle');
+      const icon = document.getElementById('theme-icon');
+      if (toggle && icon) {
+        toggle.addEventListener('click', function () {
+          const isDark = html.classList.toggle('dark');
+          icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        });
+      }
+
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReduced && typeof anime !== 'undefined') {
+        anime({
+          targets: '.hero-stagger > *',
+          translateY: [18, 0],
+          opacity: [0, 1],
+          duration: 650,
+          delay: anime.stagger(90),
+          easing: 'easeOutCubic'
+        });
+      }
+
+      const canvas = document.getElementById('hero-3d-canvas');
+      if (!prefersReduced && canvas && typeof THREE !== 'undefined') {
+        try {
+          const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.setSize(window.innerWidth, window.innerHeight);
+
+          const scene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
+          camera.position.z = 8;
+
+          const wireMat = new THREE.MeshBasicMaterial({ color: 0x4cd7f6, wireframe: true, transparent: true, opacity: 0.22 });
+          const icosa = new THREE.Mesh(new THREE.IcosahedronGeometry(2.1, 2), wireMat);
+          icosa.position.set(2.8, 0.2, 0);
+          scene.add(icosa);
+
+          const torusMat = new THREE.MeshBasicMaterial({ color: 0x2563eb, wireframe: true, transparent: true, opacity: 0.2 });
+          const torus = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.35, 16, 40), torusMat);
+          torus.position.set(-3.2, -1.4, -1.5);
+          scene.add(torus);
+
+          let mouseX = 0, mouseY = 0;
+          window.addEventListener('mousemove', function (e) {
+            mouseX = (e.clientX / window.innerWidth - 0.5) * 0.6;
+            mouseY = (e.clientY / window.innerHeight - 0.5) * 0.6;
+          });
+
+          window.addEventListener('resize', function () {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+          });
+
+          function animate() {
+            requestAnimationFrame(animate);
+            icosa.rotation.y += 0.0025;
+            icosa.rotation.x += 0.0012;
+            torus.rotation.x += 0.003;
+            torus.rotation.y -= 0.002;
+            camera.position.x += (mouseX - camera.position.x) * 0.04;
+            camera.position.y += (-mouseY - camera.position.y) * 0.04;
+            camera.lookAt(scene.position);
+            renderer.render(scene, camera);
+          }
+          animate();
+        } catch (e) {}
+      }
+    })();
+  </script>
+
+
+</body></html>

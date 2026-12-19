@@ -1,0 +1,6 @@
+{
+  "name": "FaceMark",
+  "description": "Privacy-first face recognition attendance system with rotating QR codes, liveness checks, real-time classroom tracking, and analytics.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

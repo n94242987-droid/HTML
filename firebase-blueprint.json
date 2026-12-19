@@ -1,0 +1,389 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile containing PII, role, department, and face enrollment status.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "role": {
+          "type": "string",
+          "enum": ["student", "teacher", "admin"]
+        },
+        "department": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "className": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "enrollmentStatus": {
+          "type": "string",
+          "enum": ["not_enrolled", "pending", "approved", "rejected"]
+        },
+        "avatarInitials": {
+          "type": "string",
+          "maxLength": 4
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "name", "email", "role", "department", "className", "enrollmentStatus", "avatarInitials", "createdAt", "updatedAt"]
+    },
+    "SubjectClass": {
+      "title": "SubjectClass",
+      "description": "Course class managed by a teacher and tracked for attendance.",
+      "type": "object",
+      "properties": {
+        "classId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 24
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "section": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "department": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "teacherId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teacherName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "totalStudents": {
+          "type": "number"
+        },
+        "sessionsHeld": {
+          "type": "number"
+        },
+        "studentAttendanceRate": {
+          "type": "number"
+        },
+        "overallAttendanceRate": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "archived"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["classId", "code", "name", "section", "department", "teacherId", "teacherName", "totalStudents", "sessionsHeld", "studentAttendanceRate", "overallAttendanceRate", "status", "createdAt", "updatedAt"]
+    },
+    "FaceEnrollment": {
+      "title": "FaceEnrollment",
+      "description": "Privacy-first 128-dimension numeric face descriptor record (no raw video or photos).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "className": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"]
+        },
+        "consentGiven": {
+          "type": "boolean"
+        },
+        "consentTimestamp": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "vectorCount": {
+          "type": "number"
+        },
+        "dimensions": {
+          "type": "number"
+        },
+        "descriptor": {
+          "type": "array",
+          "description": "Bounded 128-D L2-normalized numeric vector"
+        },
+        "submittedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "reviewedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "reviewedBy": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "userName", "className", "status", "consentGiven", "consentTimestamp", "vectorCount", "dimensions", "descriptor", "submittedAt", "createdAt", "updatedAt"]
+    },
+    "AttendanceSession": {
+      "title": "AttendanceSession",
+      "description": "Live or ended class attendance session with a rotating 45-second QR token.",
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "number"
+        },
+        "classId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "subjectCode": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "subjectName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "section": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "teacherId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teacherName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "ended"]
+        },
+        "startedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "endedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "currentToken": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "tokenExpiresAt": {
+          "type": "number"
+        },
+        "totalEnrolled": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["sessionId", "classId", "subjectCode", "subjectName", "section", "teacherId", "teacherName", "status", "startedAt", "currentToken", "tokenExpiresAt", "totalEnrolled", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Individual student check-in log linked to a session and class.",
+      "type": "object",
+      "properties": {
+        "recordId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sessionDocId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sessionId": {
+          "type": "number"
+        },
+        "classId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "subjectCode": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "subjectName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "section": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "studentId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "teacherId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "timestamp": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "dateLabel": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Present", "Late", "Absent"]
+        },
+        "method": {
+          "type": "string",
+          "enum": ["QR + Face", "Manual Override", "Manual"]
+        },
+        "matchScore": {
+          "type": "number"
+        },
+        "livenessPassed": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["recordId", "sessionDocId", "sessionId", "classId", "subjectCode", "subjectName", "section", "studentId", "studentName", "teacherId", "timestamp", "dateLabel", "status", "method", "livenessPassed", "createdAt", "updatedAt"]
+    },
+    "CampusWifiConfig": {
+      "title": "CampusWifiConfig",
+      "description": "Allowed college Wi-Fi egress IP addresses or CIDR ranges used to verify attendance network access.",
+      "type": "object",
+      "properties": {
+        "settingId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "networkName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "allowedCidrs": {
+          "type": "array",
+          "description": "Bounded list (max 50) of valid IPv4/IPv6 addresses or CIDR ranges"
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["settingId", "enabled", "networkName", "allowedCidrs", "updatedBy", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles containing PII (email) and role assignment."
+    },
+    "/classes/{classId}": {
+      "schema": { "$ref": "#/entities/SubjectClass" },
+      "description": "Subject classes managed by teachers and admins."
+    },
+    "/enrollments/{userId}": {
+      "schema": { "$ref": "#/entities/FaceEnrollment" },
+      "description": "Bounded 128-dimension numeric face descriptors submitted with explicit consent."
+    },
+    "/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/AttendanceSession" },
+      "description": "Live and historical QR attendance sessions."
+    },
+    "/attendanceRecords/{recordId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Verified and manually overridden student attendance records."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/CampusWifiConfig" },
+      "description": "Campus network policy storing allowed college Wi-Fi IP addresses/CIDR ranges."
+    }
+  }
+}
